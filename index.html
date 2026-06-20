@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Lie Detector - News & Social Media Verification Portal</title>
+  <!-- Google Fonts: Outfit and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="glow-bg-primary"></div>
+  <div class="glow-bg-secondary"></div>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="assets/logo.png" alt="AI Lie Detector Logo" class="app-logo">
+        <div class="logo-text">
+          <span class="logo-title">VERITY</span>
+          <span class="logo-subtitle">AI LIE DETECTOR</span>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item active" data-view="dashboard">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          Dashboard
+        </a>
+        <a href="#" class="menu-item" data-view="scanner">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            <path d="M11 8v6M8 11h6" />
+          </svg>
+          Claim Scanner
+        </a>
+        <a href="#" class="menu-item" data-view="feed">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+          </svg>
+          Social Feed Radar
+        </a>
+        <a href="#" class="menu-item" data-view="explorer">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          Misinfo Explorer
+        </a>
+        <a href="#" class="menu-item" data-view="settings">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-pulse"></span>
+          <span class="status-text">All AI nodes operational</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- TOP NAVIGATION BAR -->
+      <header class="top-bar">
+        <div class="search-bar-container">
+          <svg class="search-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" placeholder="Quick claim lookup (e.g. 'Did Mars approach the Earth?')..." id="quick-search-input">
+        </div>
+        <div class="header-actions">
+          <div class="model-badge" id="api-status-badge" title="AI Model Status">
+            <span class="model-dot"></span>
+            <span id="header-model-name">Checking connection...</span>
+          </div>
+          <button class="notification-trigger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="notif-badge">3</span>
+          </button>
+          <div class="user-profile">
+            <div class="profile-avatar">AN</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW PANELS -->
+      <div class="view-viewport">
+
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-panel active-view">
+          <div class="view-header">
+            <div>
+              <span class="view-category">Threat Overview</span>
+              <h1 class="view-title">Verity Hub</h1>
+            </div>
+            <div class="date-badge" id="current-date-badge">June 10, 2026</div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card scan-stat glow-cyan">
+              <div class="stat-header">
+                <span class="stat-title">Claims Analyzed</span>
+                <div class="stat-icon-wrapper cyan-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+              </div>
+              <div class="stat-value" id="stat-total-scans">1,842</div>
+              <div class="stat-footer text-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                <span>+12.4% this week</span>
+              </div>
+            </div>
+
+            <div class="stat-card truth-stat glow-emerald">
+              <div class="stat-header">
+                <span class="stat-title">Truth Accuracy Rate</span>
+                <div class="stat-icon-wrapper green-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+              </div>
+              <div class="stat-value" id="stat-accuracy-rate">76.4%</div>
+              <div class="stat-footer text-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                <span>+1.8% vs last month</span>
+              </div>
+            </div>
+
+            <div class="stat-card fake-stat glow-ruby">
+              <div class="stat-header">
+                <span class="stat-title">Lies/Misinfo Flagged</span>
+                <div class="stat-icon-wrapper red-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+              </div>
+              <div class="stat-value" id="stat-flagged-count">438</div>
+              <div class="stat-footer text-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                <span>+4.2% global uptick</span>
+              </div>
+            </div>
+
+            <div class="stat-card integrity-stat glow-violet">
+              <div class="stat-header">
+                <span class="stat-title">Source Health Score</span>
+                <div class="stat-icon-wrapper violet-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+              </div>
+              <div class="stat-value" id="stat-health-index">82.1/100</div>
+              <div class="stat-footer text-cyan">
+                <span>Database updated 2m ago</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Charts / Visuals Panel -->
+          <div class="dashboard-visuals">
+            <!-- Heatmap / Global Network widget -->
+            <div class="visual-card interactive-globe-card">
+              <div class="card-header">
+                <h3 class="card-title">Global Misinformation Heatmap</h3>
+                <span class="badge badge-active">Live Monitoring</span>
+              </div>
+              <div class="globe-container">
+                <img src="assets/globe.png" alt="Misinformation Globe Network" class="globe-image">
+                <div class="globe-ping ping-na" style="top: 30%; left: 25%;" data-tooltip="North America: High Bot Outbreak in Finance Category"></div>
+                <div class="globe-ping ping-eu" style="top: 25%; left: 52%;" data-tooltip="Europe: Active Satire Spread regarding Election Policy"></div>
+                <div class="globe-ping ping-as" style="top: 42%; left: 78%;" data-tooltip="Asia: Fabricated Climate Claim going viral"></div>
+                <div class="globe-ping ping-sa" style="top: 65%; left: 38%;" data-tooltip="South America: Media manipulation outbreak"></div>
+              </div>
+              <div class="globe-legend">
+                <span class="legend-item"><span class="dot-red"></span> Fabricated</span>
+                <span class="legend-item"><span class="dot-amber"></span> Misleading</span>
+                <span class="legend-item"><span class="dot-violet"></span> Media Edit</span>
+              </div>
+            </div>
+
+            <!-- Recent Analysis Feed widget -->
+            <div class="visual-card history-card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Detections</h3>
+                <button class="clear-history-btn" id="btn-clear-history-dashboard">Clear</button>
+              </div>
+              <div class="history-list" id="dashboard-history-list">
+                <!-- Loaded dynamically via app.js -->
+                <div class="history-empty-state">
+                  <p>No recent scans. Analyze a claim to start.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLAIM SCANNER VIEW -->
+        <section id="view-scanner" class="view-panel">
+          <div class="view-header">
+            <div>
+              <span class="view-category">Verification Engine</span>
+              <h1 class="view-title">Neural Claim Scan</h1>
+            </div>
+          </div>
+
+          <div class="scanner-layout">
+            <!-- Left Input Column -->
+            <div class="scanner-input-panel glass-panel">
+              <h3 class="panel-section-title">Scan New Claim</h3>
+              <p class="panel-section-desc">Paste a claim statement, social media text, article URL, or drag in an image screenshot containing public claims.</p>
+              
+              <div class="input-tabs">
+                <button class="input-tab active" data-tab="text">Text / Claim</button>
+                <button class="input-tab" data-tab="url">URL / Article</button>
+                <button class="input-tab" data-tab="image">Screenshot</button>
+              </div>
+
+              <!-- Input Tab Panels -->
+              <div class="input-panel-container">
+                <div class="tab-panel active" id="tab-panel-text">
+                  <textarea id="scanner-text-input" placeholder="e.g. 'A newly discovered asteroid will pass between Earth and the moon today, causing tectonic shifts.'"></textarea>
+                </div>
+                
+                <div class="tab-panel" id="tab-panel-url">
+                  <input type="url" id="scanner-url-input" placeholder="https://news-outlet.com/article/breaking-science-news">
+                </div>
+
+                <div class="tab-panel" id="tab-panel-image">
+                  <div class="image-uploader" id="image-dropzone">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                      <circle cx="8.5" cy="8.5" r="1.5"/>
+                      <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span>Drag and drop image screenshot here</span>
+                    <span class="upload-subtext">Supports PNG, JPG (Simulated Optical Character Recognition)</span>
+                    <input type="file" id="scanner-file-input" style="display: none;" accept="image/*">
+                    <button class="upload-btn" type="button" onclick="document.getElementById('scanner-file-input').click()">Browse Files</button>
+                  </div>
+                  <div class="image-preview-container" id="image-preview-box" style="display: none;">
+                    <img id="uploaded-image-preview" src="#" alt="Screenshot Preview">
+                    <button class="remove-preview-btn" id="remove-preview-btn">Change Image</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scanner-options">
+                <div class="option-row">
+                  <label for="scanner-depth">Cross-check Depth</label>
+                  <select id="scanner-depth">
+                    <option value="standard">Standard Scan (Fast)</option>
+                    <option value="deep">Deep Neural Analysis (Thorough)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="action-btn scan-trigger-btn" id="btn-run-scan">
+                <span class="btn-text">Initiate Diagnostic Scan</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Right Results Column -->
+            <div class="scanner-output-panel">
+              <!-- Loading HUD (hidden by default) -->
+              <div class="scan-loading-hud" id="scanner-loading-hud" style="display: none;">
+                <div class="radar-spinner">
+                  <div class="radar-sweep"></div>
+                  <svg viewBox="0 0 100 100" class="radar-svg">
+                    <circle cx="50" cy="50" r="48" stroke="rgba(0, 242, 254, 0.1)" stroke-width="1" fill="none"/>
+                    <circle cx="50" cy="50" r="36" stroke="rgba(0, 242, 254, 0.15)" stroke-width="1" fill="none"/>
+                    <circle cx="50" cy="50" r="22" stroke="rgba(0, 242, 254, 0.2)" stroke-width="1" fill="none"/>
+                    <line x1="50" y1="2" x2="50" y2="98" stroke="rgba(0, 242, 254, 0.08)"/>
+                    <line x1="2" y1="50" x2="98" y2="50" stroke="rgba(0, 242, 254, 0.08)"/>
+                  </svg>
+                  <div class="spinner-core"></div>
+                </div>
+                <h3 class="loading-status-title">Securing Neural Grid Link...</h3>
+                <div class="loading-steps">
+                  <div class="step-item" id="step-0"><span class="step-dot"></span> Extracting claims & textual vectors...</div>
+                  <div class="step-item" id="step-1"><span class="step-dot"></span> Querying global fact-checking registers...</div>
+                  <div class="step-item" id="step-2"><span class="step-dot"></span> Evaluating source domain reputation...</div>
+                  <div class="step-item" id="step-3"><span class="step-dot"></span> Calculating contextual bias and sentiment...</div>
+                </div>
+              </div>
+
+              <!-- Empty Results Panel -->
+              <div class="results-empty-hud" id="scanner-empty-hud">
+                <div class="empty-state-visual">
+                  <svg class="empty-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <path d="M8 11h6" />
+                  </svg>
+                </div>
+                <h3>Diagnostic HUD Idle</h3>
+                <p>Submit a claim to trigger AI sentiment scanning, facts triangulation, bias scoring, and integrity verification.</p>
+              </div>
+
+              <!-- Output Dashboard Panel (hidden by default) -->
+              <div class="scanner-results-hud" id="scanner-results-hud" style="display: none;">
+                <!-- Header Score & Verdict -->
+                <div class="results-main-header glass-card">
+                  <div class="radial-gauge-container">
+                    <canvas id="truth-gauge-canvas" width="160" height="160"></canvas>
+                    <div class="gauge-percentage" id="gauge-score-value">84%</div>
+                    <div class="gauge-label">Truth Score</div>
+                  </div>
+                  <div class="verdict-summary-card">
+                    <span class="small-header-label">Integrity Verdict</span>
+                    <h2 class="verdict-title text-green" id="verdict-text">VERIFIED TRUE</h2>
+                    <p class="verdict-description" id="verdict-short-desc">The claims made in this text align precisely with vetted primary resources and consensus factual reports.</p>
+                  </div>
+                </div>
+
+                <!-- Analysis Summary & AI explanation -->
+                <div class="results-grid">
+                  <div class="results-card block-full glass-card">
+                    <h4 class="card-subtitle">AI Analysis Narrative</h4>
+                    <p id="analysis-long-summary" class="analysis-explanation">
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sed nulla sit amet justo pharetra interdum.
+                    </p>
+                    <ul class="analysis-highlights" id="analysis-highlights-list">
+                      <li>Supporting fact: Checked with NASA JPL database.</li>
+                      <li>Author reliability: Domain matches primary research institution.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Bias and clickbait stats -->
+                  <div class="results-card glass-card">
+                    <h4 class="card-subtitle">Political & Context Bias</h4>
+                    <div class="bias-indicator-container">
+                      <div class="bias-scale">
+                        <span class="scale-label">Left</span>
+                        <span class="scale-label">Center</span>
+                        <span class="scale-label">Right</span>
+                      </div>
+                      <div class="bias-track">
+                        <div class="bias-pointer" id="bias-marker" style="left: 50%;"></div>
+                      </div>
+                      <div class="bias-text-result" id="bias-evaluation-text">Neutral / Objective</div>
+                    </div>
+                  </div>
+
+                  <div class="results-card glass-card">
+                    <h4 class="card-subtitle">Sensationalism & Clickbait</h4>
+                    <div class="progress-bar-container">
+                      <div class="progress-bar-label-row">
+                        <span>Clickbait Rating</span>
+                        <span id="clickbait-value">22%</span>
+                      </div>
+                      <div class="progress-bar-track">
+                        <div class="progress-bar-fill bg-cyan" id="clickbait-bar" style="width: 22%;"></div>
+                      </div>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                      <div class="progress-bar-label-row">
+                        <span>Sensational Vocabulary</span>
+                        <span id="sensational-value">15%</span>
+                      </div>
+                      <div class="progress-bar-track">
+                        <div class="progress-bar-fill bg-violet" id="sensational-bar" style="width: 15%;"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- References and fact checking resources -->
+                  <div class="results-card block-full glass-card">
+                    <h4 class="card-subtitle">Fact-Check References & Citations</h4>
+                    <div class="citations-list" id="citations-list">
+                      <!-- Populated dynamically via JS -->
+                      <a href="#" class="citation-item" target="_blank">
+                        <div class="citation-source">PolitiFact</div>
+                        <div class="citation-title">Claim that asteroid is heading to earth verified as satirical.</div>
+                        <div class="citation-status-badge badge-green">True</div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- SOCIAL FEED RADAR VIEW -->
+        <section id="view-feed" class="view-panel">
+          <div class="view-header">
+            <div>
+              <span class="view-category">Social Monitoring</span>
+              <h1 class="view-title">Social Feed Radar</h1>
+            </div>
+            <div class="feed-controls">
+              <span class="pulse-red-dot"></span>
+              <span class="feed-status-text">Simulating Active Stream</span>
+              <button class="feed-action-btn" id="btn-refresh-feed">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                </svg>
+                Sync Feed
+              </button>
+            </div>
+          </div>
+
+          <div class="feed-container">
+            <div class="feed-sidebar glass-panel">
+              <h4 class="panel-section-title">Feed Customization</h4>
+              
+              <div class="channel-toggles">
+                <label class="channel-toggle-row">
+                  <input type="checkbox" id="feed-chan-twitter" checked>
+                  <span class="custom-checkbox twitter-style"></span>
+                  <span>Twitter / X</span>
+                </label>
+                <label class="channel-toggle-row">
+                  <input type="checkbox" id="feed-chan-reddit" checked>
+                  <span class="custom-checkbox reddit-style"></span>
+                  <span>Reddit Threads</span>
+                </label>
+                <label class="channel-toggle-row">
+                  <input type="checkbox" id="feed-chan-facebook" checked>
+                  <span class="custom-checkbox facebook-style"></span>
+                  <span>Facebook Shares</span>
+                </label>
+              </div>
+
+              <div class="monitoring-metrics-mini">
+                <div class="mini-metric-row">
+                  <span>Viral Spreads Under Review:</span>
+                  <strong class="text-amber">7</strong>
+                </div>
+                <div class="mini-metric-row">
+                  <span>Auto-Blocked Bots:</span>
+                  <strong class="text-red" id="blocked-bots-count">342</strong>
+                </div>
+                <div class="mini-metric-row">
+                  <span>Community Notes Drafted:</span>
+                  <strong class="text-green">19</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="feed-stream" id="social-feed-stream">
+              <!-- Loaded dynamically via app.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- MISINFORMATION EXPLORER VIEW -->
+        <section id="view-explorer" class="view-panel">
+          <div class="view-header">
+            <div>
+              <span class="view-category">Fact Database</span>
+              <h1 class="view-title">Misinfo Explorer</h1>
+            </div>
+          </div>
+
+          <!-- Explorer filters and list -->
+          <div class="explorer-layout">
+            <div class="explorer-filter-bar glass-card">
+              <div class="search-mini">
+                <input type="text" id="explorer-search-input" placeholder="Search verified database...">
+              </div>
+              <div class="filter-pills" id="explorer-category-filters">
+                <button class="filter-pill active" data-cat="all">All Rumors</button>
+                <button class="filter-pill" data-cat="tech">Tech & AI</button>
+                <button class="filter-pill" data-cat="climate">Climate & Space</button>
+                <button class="filter-pill" data-cat="health">Health & Science</button>
+                <button class="filter-pill" data-cat="politics">Politics & Policy</button>
+              </div>
+            </div>
+
+            <div class="explorer-grid" id="explorer-rumors-grid">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section id="view-settings" class="view-panel">
+          <div class="view-header">
+            <div>
+              <span class="view-category">Control Panel</span>
+              <h1 class="view-title">System Settings</h1>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Engine Configuration</h3>
+              <div class="settings-option">
+                <label class="option-label">AI Detection Core</label>
+                <span class="option-desc">Choose which machine learning model drives the claims diagnostics and bias scans.</span>
+                <select class="settings-select" id="settings-model-select">
+                  <option value="sentinel">Verity Sentinel-4o (Optimized)</option>
+                  <option value="truth_net">TruthNet DeepMind (Max Credibility)</option>
+                  <option value="llama">Llama-3 FactShield (Ultra Fast)</option>
+                </select>
+                <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.8;">
+                  💡 To enable live real-time AI fact-checking, add your free <strong>GROQ_API_KEY</strong> in the backend <code>.env</code> file.
+                </div>
+              </div>
+
+              <div class="settings-option">
+                <label class="option-label">Sensitivity Threshold: <span id="val-sensitivity">75%</span></label>
+                <span class="option-desc">Lower values flag claims sooner. Higher values require absolute evidence.</span>
+                <input type="range" class="settings-slider" id="settings-sensitivity" min="30" max="95" value="75">
+              </div>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Automation & Monitoring</h3>
+              <div class="settings-option">
+                <label class="toggle-option">
+                  <span class="option-label">Automated Social Feed Interception</span>
+                  <input type="checkbox" id="settings-auto-monitor" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+                <span class="option-desc">Simulate background interception of high-traffic social claims.</span>
+              </div>
+
+              <div class="settings-option">
+                <label class="toggle-option">
+                  <span class="option-label">Flag Satirical Media Outlets</span>
+                  <input type="checkbox" id="settings-flag-satire" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+                <span class="option-desc">Categorize claims from Onion, Babylon Bee etc. as 'Satire' instead of pure 'Lies'.</span>
+              </div>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Local System Maintenance</h3>
+              <div class="settings-option">
+                <label class="option-label">Custom Mock Claim Rules</label>
+                <span class="option-desc">Add key trigger terms that our mock NLP engine will immediately flag as false (for demonstration).</span>
+                <input type="text" class="settings-input" id="settings-flagged-keywords" placeholder="e.g. 'alien, zombie, gravity-free'">
+              </div>
+              <div class="settings-action-row">
+                <button class="settings-btn btn-danger" id="btn-reset-database">Reset Verification Database</button>
+                <span class="settings-feedback-msg" id="settings-feedback-text"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
